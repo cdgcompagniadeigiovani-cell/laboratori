@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laboratori teatrali e creativi a San Giovanni La Punta | Compagnia dei Giovani</title>
-<meta name="description" content="Koro Pop, Arte e movimento, Dizione, Cartapesta, teatro e Circolo Pickwick al Casale di San Giovanni La Punta. Prova gratis all'Open Day, dal 26 al 30 novembre.">
+<meta name="description" content="Koro Pop, Arte e movimento, Dizione, Cartapesta, teatro e Circolo Pickwick al Casale di San Giovanni La Punta. La prima lezione è gratis.">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Laboratori teatrali e creativi a San Giovanni La Punta">
-<meta property="og:description" content="Canto, ballo, dizione, cartapesta e teatro al Casale. Prova gratis all'Open Day, dal 26 al 30 novembre.">
+<meta property="og:description" content="Canto, ballo, dizione, cartapesta e teatro al Casale. La prima lezione è gratis.">
 <meta property="og:url" content="https://cdgcompagniadeigiovani-cell.github.io/laboratori/">
-<meta property="og:image" content="https://cdgcompagniadeigiovani-cell.github.io/laboratori/img/anteprima.jpg">
+<meta property="og:image" content="https://cdgcompagniadeigiovani-cell.github.io/laboratori/img/anteprima-dicembre.jpg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1350">
 
@@ -299,7 +299,7 @@ footer a{color:var(--acido);text-decoration:none}
       <!-- ordine 10, 10, 30 (Pietro, 11 nov): l'esempio qui sotto parla del 30% e gli sta subito sotto -->
       <ul>
         <li class="scade"><b>−10%</b><span>se ti iscrivi entro l'1 dicembre</span></li>
-        <li><b>−10%</b><span>se si iscrive anche un familiare</span></li>
+        <li><b>−10%</b><span>a tutti e due, se ti iscrivi con un familiare o un amico</span></li>
         <li><b>−30%</b><span>sul secondo laboratorio che fai</span></li>
       </ul>
       <p class="es">Koro Pop e Teatro adulti, per esempio: il teatro costa 165 € invece di 300 €, perché la tessera si paga una volta sola.</p>
@@ -321,11 +321,7 @@ footer a{color:var(--acido);text-decoration:none}
     </details>
     <details>
       <summary>Posso provare più di un laboratorio?</summary>
-      <p>Sì: all'Open Day le prove sono a orari diversi. Spunta quelle che vuoi e le prenoti con un messaggio solo.</p>
-    </details>
-    <details>
-      <summary>E se all'Open Day non posso?</summary>
-      <p>Provi gratis nella prima settimana dei corsi, a dicembre. Scrivici su WhatsApp.</p>
+      <p>Sì: la prima lezione di ogni laboratorio è gratis. Spunta quelle che vuoi e le prenoti con un messaggio solo.</p>
     </details>
     <details>
       <summary>In che giorno si fa il laboratorio?</summary>
@@ -407,7 +403,7 @@ var CONFIG = {
   giornate: {
     dom: { titolo: "Un pomeriggio<br>senza schermi", colori: "pickwick",
       sotto: "Fiabe alle 16, cartapesta alle 18: due prove gratis per bambini, al Casale.",
-      sottoDopo: "Fiabe e cartapesta, una domenica al mese al Casale. La prima lezione è gratis.",
+      sottoDopo: "Fiabe e cartapesta, una domenica al mese al Casale.",   // 30 nov: sotto c'è già «Prova gratis domenica 13 dicembre» o «La prima lezione è gratis»
       guida: "Fra gli 8 e i 10 anni si possono fare tutte e due." }
   },
   // ?prove=canto-ballo (annuncio «canto e ballo», 1-9 dicembre, Pietro 30 nov): le prove gratuite di Koro Pop e Arte e
@@ -470,6 +466,9 @@ var CONFIG = {
     { id: "cartapesta", minori: true, nome: "Cartapesta", con: "Serena Siclari", nuovo: true, novita: true,
       verbo: "creo", domanda: "Ha mille idee e non ne finisce nessuna?", risposta: "Qui le porta fino in fondo: diventano oggetti di scena, dagli 8 anni",
       eta: "Bambini e ragazzi, dagli 8 anni", quando: "Una domenica al mese, 16:30-18:30", incontri: "10 incontri", quota: 215,
+      // la prima lezione (Pietro, 30 nov): domenica 13 dicembre agli orari dell'Open Day, eccezione di quel giorno solo (poi due domeniche
+      // diverse, 16:30-18:30); finché non passa la dicono riga, scheda e messaggio
+      prima: { corto: "domenica 13 dicembre", data: "2026-12-13", ora: "18:00", fine: "19:30" },
       testo: "Giornali, colla e colori: dieci incontri per costruire oggetti di scena veri, che poi salgono sul palco del Circolo Pickwick.",
       chi: "Costumista del film L'insabbiato di Rosario Petix e sarta dal 2011. Ha già insegnato ai bambini a costruire costumi e oggetti di scena, per il nostro Oltre il giardino.",
       // serena-v8 in versione leggera (540x960, 4 MB, 26,2 s): base C con i livelli HyperFrames, 7 nov
@@ -511,6 +510,7 @@ var CONFIG = {
       video: "video/pickwick-v1.mp4", poster: "img/pickwick-poster.jpg", guarda: "Salvo e Pietro",
       verbo: "racconto", domanda: "L'ultima volta che ha ascoltato una storia senza schermi?",
       eta: "6-10 anni", quando: "Una domenica al mese, 16:30-18:30", incontri: "10 incontri con la restituzione finale", quota: 180,
+      prima: { corto: "domenica 13 dicembre", data: "2026-12-13", ora: "16:00", fine: "17:30" },
       testo: "Andersen, Oscar Wilde, Lewis Carroll, i Grimm. Si gioca con le parole e col corpo, si disegna, poi le luci si abbassano e due voci danno vita ai personaggi.",
       chi: [BIO.salvo, BIO.pietro],
       riga: "6-10 anni: storie ad alta voce sotto una coperta, senza schermi",
@@ -568,6 +568,12 @@ var CONFIG = {
     return oggi >= new Date(CONFIG.giorni[c.openday.giorno].data + "T" + c.openday.ora);
   }
   function quandoProva(c) { return CONFIG.giorni[c.openday.giorno].corto + " alle " + c.openday.ora; }
+  // dicembre (30 nov): la prima lezione con la data (Cartapesta e Pickwick), finché non è passata; per gli altri corsi niente
+  function prima(c) { return c.prima && oggi < new Date(c.prima.data + "T" + c.prima.ora) ? c.prima : null; }
+  function primaMaiusc(p) { return p.corto.charAt(0).toUpperCase() + p.corto.slice(1) + ", " + orari(p.ora + "-" + p.fine); }
+  // a dicembre sotto il corso: il giorno della prima lezione se c'è, se no il giorno del corso
+  function quandoDic(c) { var p = prima(c); return p ? primaMaiusc(p) : orari(c.quando); }
+  function nelMessaggio(c) { var p = prima(c); return p ? " " + p.corto + " alle " + p.ora : ""; }
   // «16:00-17:30» (con il trattino, così orari() lo tiene insieme)
   function fascia(c) { return c.openday.ora + (c.openday.fine ? "-" + c.openday.fine : ""); }
   function colore(nome) { return "var(--" + nome + ")"; }
@@ -587,7 +593,7 @@ var CONFIG = {
   function messaggio(lista) {
     var ciao = "Ciao!" + (daSalvo ? " Mi manda Salvo." : "") + (daAnnuncio ? " Ho visto l'annuncio." : "");
     if (!lista.length) return ciao + " Mi aiutate a scegliere il laboratorio?";
-    // prove di dicembre con la data (?prove=, 30 nov): giorno e ora nel messaggio; le altre spuntate più giù vanno alla prima settimana
+    // prove di dicembre con la data (?prove=, 30 nov): giorno e ora nel messaggio; le altre spuntate più giù solo col nome
     var conData = lista.filter(function (c) { return c.dataProva; });
     if (conData.length) {
       var quando = function (c) { return c.corto + (c.ora ? " alle " + c.ora : ""); };
@@ -595,14 +601,14 @@ var CONFIG = {
       return ciao + " Vorrei provare gratis:\n" +
         conData.map(function (c) { return "- " + c.nome + ", " + quando(c); })
           .concat(lista.filter(function (c) { return !c.dataProva; }).map(function (c) {
-            return "- " + c.nome + (passata(c) ? ", nella prima settimana dei corsi" : ", all'Open Day di " + quandoProva(c)); }))
+            return "- " + c.nome + (passata(c) ? (prima(c) ? "," + nelMessaggio(c) : "") : ", all'Open Day di " + quandoProva(c)); }))
           .join("\n") + "\n" + chiusura(lista);
     }
     var aDicembre = lista.filter(passata), allOpenDay = lista.filter(function (c) { return !passata(c); });
     if (!allOpenDay.length) {
-      if (lista.length === 1) return ciao + " Vorrei provare gratis " + lista[0].nome + " nella prima settimana dei corsi. " + chiusura(lista);
-      return ciao + " Vorrei provare gratis nella prima settimana dei corsi:\n" +
-        lista.map(function (c) { return "- " + c.nome; }).join("\n") + "\n" + chiusura(lista);
+      if (lista.length === 1) return ciao + " Vorrei provare gratis " + lista[0].nome + nelMessaggio(lista[0]) + ". " + chiusura(lista);
+      return ciao + " Vorrei provare gratis:\n" +
+        lista.map(function (c) { return "- " + c.nome + (prima(c) ? "," + nelMessaggio(c) : ""); }).join("\n") + "\n" + chiusura(lista);
     }
     // alcune prove all'Open Day e altre già passate, da fare a dicembre (28 nov)
     if (aDicembre.length) return ciao + " Vorrei prenotare le prove gratuite:\n" +
@@ -620,7 +626,7 @@ var CONFIG = {
   }
   function rigaProgramma(c) {
     var ora = passata(c) ? "" : '<span class="ora">' + (daDefinire(c) ? "—" : c.openday.ora) + '</span>';
-    var sotto = passata(c) ? orari(c.quando) : (c.riga || "");
+    var sotto = passata(c) ? quandoDic(c) : (c.riga || "");
     return riga(c, ora + '<span class="cosa"><b>' + c.nome + '</b>' + (c.novita ? '<i class="nuovo">Novità</i>' : '') +
       (sotto ? '<small>' + sotto + '</small>' : '') + '</span>');
   }
@@ -630,7 +636,7 @@ var CONFIG = {
       c.corto.charAt(0).toUpperCase() + c.corto.slice(1) + (c.ora ? ", " + orari(c.ora + "-" + c.fine) : ", l'orario te lo diciamo in chat") + '</small></span>');
   }
   function rigaScheda(c) {
-    var t = passata(c) ? "Prova gratis nella prima settimana dei corsi" : (daDefinire(c) ? "Prova gratis all'Open Day: giorno da definire" : "Prova gratis: " + CONFIG.giorni[c.openday.giorno].corto + ", " + orari(fascia(c)));
+    var t = passata(c) ? (prima(c) ? "Prova gratis: " + prima(c).corto + ", " + orari(prima(c).ora + "-" + prima(c).fine) : "La prima lezione è gratis") : (daDefinire(c) ? "Prova gratis all'Open Day: giorno da definire" : "Prova gratis: " + CONFIG.giorni[c.openday.giorno].corto + ", " + orari(fascia(c)));
     return riga(c, '<span class="cosa"><b>' + t + '</b></span>');
   }
   function video(c) {
@@ -660,17 +666,17 @@ var CONFIG = {
           (c.con ? video(c) : '') +
         '</div>' +
         '<div class="pannello">' +
-          '<p class="offerta">' + (cPassata ? "Prova gratis nella prima settimana dei corsi" : "Prova gratis all'Open Day") + '</p>' +
+          '<p class="offerta">' + (cPassata ? "La prima lezione è gratis" : "Prova gratis all'Open Day") + '</p>' +
           '<p class="regola">' + CONFIG.regola + '.</p>' +
           riga(c, '<span class="cosa"><b>' + (cPassata ? c.nome : CONFIG.giorni[c.openday.giorno].nome + ", " + orari(fascia(c))) + '</b><small>' +
-            (cPassata ? "a dicembre, al Casale" : c.nome + ", al Casale") + '</small></span>') +
+            (cPassata ? quandoDic(c) + ", al Casale" : c.nome + ", al Casale") + '</small></span>') +
           '<a class="btn-wa js-prenota" target="_blank" rel="noopener"></a>' +
           (stessoGiorno.length ? '<p class="anche">Lo stesso giorno puoi provare anche:</p>' + stessoGiorno.map(rigaProgramma).join("") : '') +
         '</div>' +
       '</div>';
   } else if (pd) {
     // canto e ballo (30 nov): continua l'annuncio con le due domande; le prove di dicembre in ordine di data, nessuna spuntata.
-    // Quando sono passate tutte restano le righe dei due corsi, da provare nella prima settimana
+    // Quando sono passate tutte restano le righe dei due corsi, con la prima lezione gratis
     var restano = dateProva.filter(function (x) { return !passata(x); });
     var corsiPd = [];
     dateProva.forEach(function (x) { if (corsiPd.indexOf(x.corso) < 0) corsiPd.push(x.corso); });
@@ -701,7 +707,7 @@ var CONFIG = {
         '<h1>' + gd.titolo + '</h1>' +
         '<p class="risposta">' + (giornataPassata ? gd.sottoDopo : gd.sotto) + '</p>' +
         '<div class="pannello">' +
-          '<p class="offerta">' + (giornataPassata ? "Prova gratis nella prima settimana dei corsi" : "Prova gratis " + CONFIG.giorni[giornata].corto) + '</p>' +
+          '<p class="offerta">' + (giornataPassata ? (delGiorno.some(prima) ? "Prova gratis " + prima(delGiorno.filter(prima)[0]).corto : "La prima lezione è gratis") : "Prova gratis " + CONFIG.giorni[giornata].corto) + '</p>' +
           // a giornata in corso prima le prove che restano, poi quella già passata, da fare a dicembre (28 nov)
           (giornataPassata ? delGiorno.map(rigaProgramma).join("")
             : delGiorno.filter(function (x) { return !passata(x); }).map(rigaProgramma).join("") +
@@ -717,7 +723,7 @@ var CONFIG = {
     hero.innerHTML = testata +
       '<div class="cast"><img src="img/cast.jpg" alt="Gli attori del laboratorio adulti agli applausi di Marcovaldo" width="900" height="439" fetchpriority="high">' +
         '<a class="biglietto js-alle-prove" href="#programma">' + (dopoOpenDay
-          ? '<b>Prova gratis nella prima settimana</b><span>I corsi partono in questi giorni</span>'
+          ? '<b>La prima lezione è gratis</b><span>I corsi partono a dicembre</span>'
           : '<b>Prova gratis all\'Open Day</b><span>Dal 26 al 30 novembre</span>') +
         '<small>Il Casale, San Giovanni La Punta</small></a></div>';
 
