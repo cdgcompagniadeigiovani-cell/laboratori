@@ -150,6 +150,7 @@ a{color:inherit}
 .hero-corso .testata p{color:var(--dom)}
 .hero-corso h1{font-size:clamp(33px,9.4vw,46px);line-height:1.03;font-weight:700;letter-spacing:-.025em;margin-top:6px;color:var(--dom)}
 .hero-corso .h1-verbo{font-size:clamp(70px,22vw,110px);line-height:.9;letter-spacing:-.045em;color:var(--verbo)}
+.hero-prove h1{font-size:clamp(26px,7.2vw,36px)}
 .hero-corso .risposta{font-size:19px;line-height:1.2;font-weight:700;margin-top:8px;color:var(--risp)}
 .affiancati{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
 .affiancati .biglietto{flex:1 1 auto;min-width:0;transform:rotate(-2deg);transform-origin:0 0;margin-top:6px;padding:12px 14px 13px;color:var(--ink)}
@@ -409,10 +410,25 @@ var CONFIG = {
       sottoDopo: "Fiabe e cartapesta, una domenica al mese al Casale. La prima lezione è gratis.",
       guida: "Fra gli 8 e i 10 anni si possono fare tutte e due." }
   },
+  // ?prove=canto-ballo (annuncio «canto e ballo», 1-9 dicembre, Pietro 30 nov): le prove gratuite di Koro Pop e Arte e
+  // movimento con le date vere, in ordine. ora null = orario non ancora fissato (Arte e movimento del 9 dicembre: lo diciamo
+  // in chat); inizio serve solo a capire quando quella prova è passata. Koro Pop dell'8 (Immacolata): da confermare con Susanna
+  prove: {
+    "canto-ballo": { titolo: "Canti solo in macchina?<br>Balli solo quando nessuno ti guarda?", colori: "coro-pop",
+      sotto: "Koro Pop il martedì, Arte e movimento il mercoledì. La prima lezione la provi gratis.",
+      guida: "Puoi provarli tutti e due.",
+      date: [
+        { corso: "coro-pop", corto: "martedì 1 dicembre", data: "2026-12-01", ora: "19:30", fine: "21:30" },
+        { corso: "arte-e-movimento", corto: "mercoledì 2 dicembre", data: "2026-12-02", ora: "17:00", fine: "19:00" },
+        { corso: "coro-pop", corto: "martedì 8 dicembre", data: "2026-12-08", ora: "19:30", fine: "21:30" },
+        { corso: "arte-e-movimento", corto: "mercoledì 9 dicembre", data: "2026-12-09", ora: null, inizio: "17:00" }
+      ] }
+  },
   corsi: [
     { id: "coro-pop", nome: "Koro Pop", con: "Susanna Recupero", nuovo: true, novita: true,
       verbo: "canto", domanda: "Canti solo in macchina?", risposta: "Novità a Catania: un coro pop senza audizioni",
-      eta: "Ragazzi e adulti", quando: "Una sera a settimana, 19:30-21:30", incontri: "20 incontri e lo spettacolo finale", quota: 300,
+      eta: "Ragazzi e adulti", quando: "Il martedì, 19:30-21:30",   // giorno dal 30 nov (Pietro); prima «una sera a settimana»
+       incontri: "20 incontri e lo spettacolo finale", quota: 300,
       testo: "Canzoni pop cantate in coro, e per entrare nessun provino. (Se finora ti ha sentito solo il cruscotto, va bene lo stesso.)",
       chi: "Soprano, diplomata in canto lirico al Bellini di Catania, ma ha cominciato dal pop: ha cantato la sigla di Italian Performer Cup su Raidue e con i Desert Crush è arrivata alle finali di Sanremo Rock.",
       // il video si apre a schermo intero; Susanna v2 (9 nov): coro 2 rimontato, 38,4 s, cartello finale come quello di Salvo; la v1 (suo video tagliato a 20 s) resta in video/ e img/, non usata
@@ -424,7 +440,8 @@ var CONFIG = {
 
     { id: "arte-e-movimento", nome: "Arte e movimento", con: "Manuel Piano e Chiara Cortese", nuovo: true,
       verbo: "ballo", domanda: "Balli solo quando nessuno ti guarda?", risposta: "Anche se non hai mai ballato",
-      eta: "Ragazzi e adulti", quando: "Una volta a settimana, giorno e orario da fissare", incontri: "20 incontri e lo spettacolo finale", quota: 300,
+      eta: "Ragazzi e adulti", quando: "Il mercoledì, orario da fissare con il gruppo",   // 30 nov: il 2 dicembre 17-19, poi forse 19-21
+       incontri: "20 incontri e lo spettacolo finale", quota: 300,
       testo: "Movimento in gruppo, per chi non ha mai ballato davanti a qualcuno. Si parte da come ti muovi già.",
       chi: BIO.manuel,
       // manuel-v12 in versione leggera (540x960, 4,7 MB, 35,1 s), 8 nov; la v11 resta in video/manuel-arte-movimento.mp4, non usata
@@ -524,6 +541,14 @@ var CONFIG = {
   var corso = perId[q.get("corso")] || null;
   // ?giorno=dom: la giornata dell'Open Day come prima schermata (vale solo senza ?corso=)
   var giornata = !corso && CONFIG.giornate[q.get("giorno")] ? q.get("giorno") : null;
+  // ?prove=canto-ballo: le prove di dicembre con le date vere come prima schermata (vale solo senza ?corso=, 30 nov).
+  // Ogni data è una voce da spuntare a sé: il messaggio dice giorno e ora, e il Contact parte come per il corso
+  var pd = !corso && CONFIG.prove[q.get("prove")] ? CONFIG.prove[q.get("prove")] : null;
+  var dateProva = pd ? pd.date.map(function (d) {
+    var c = perId[d.corso];
+    return { id: d.corso + "-" + d.data, dataProva: true, corso: c, nome: c.nome, nuovo: c.nuovo, minori: c.minori,
+             corto: d.corto, data: d.data, ora: d.ora, fine: d.fine, inizio: d.inizio };
+  }) : [];
   var scelte = {};
   if (corso) scelte[corso.id] = true;
   if (conSconto) document.body.classList.add("con-sconto");
@@ -533,10 +558,11 @@ var CONFIG = {
   var inOrdine = CONFIG.corsi.slice().sort(function (a, b) { return ordine(a) - ordine(b); });
   // lunedì 30 dopo l'inizio della Dizione è come dall'1 dicembre: tutte le prove sono a dicembre
   if (inOrdine.every(passata)) dopoOpenDay = true;
-  function scelti() { return inOrdine.filter(function (c) { return scelte[c.id]; }); }
+  function scelti() { return dateProva.concat(inOrdine).filter(function (c) { return scelte[c.id]; }); }
   function daDefinire(c) { return c.openday.giorno === "da"; }
   // la prova dell'Open Day è passata dalla sua ora d'inizio (28 nov, critique): da lì si prenota la prova della prima settimana dei corsi
   function passata(c) {
+    if (c.dataProva) return oggi >= new Date(c.data + "T" + (c.ora || c.inizio));
     if (dopoOpenDay) return true;
     if (daDefinire(c)) return false;
     return oggi >= new Date(CONFIG.giorni[c.openday.giorno].data + "T" + c.openday.ora);
@@ -561,6 +587,17 @@ var CONFIG = {
   function messaggio(lista) {
     var ciao = "Ciao!" + (daSalvo ? " Mi manda Salvo." : "") + (daAnnuncio ? " Ho visto l'annuncio." : "");
     if (!lista.length) return ciao + " Mi aiutate a scegliere il laboratorio?";
+    // prove di dicembre con la data (?prove=, 30 nov): giorno e ora nel messaggio; le altre spuntate più giù vanno alla prima settimana
+    var conData = lista.filter(function (c) { return c.dataProva; });
+    if (conData.length) {
+      var quando = function (c) { return c.corto + (c.ora ? " alle " + c.ora : ""); };
+      if (lista.length === 1) return ciao + " Vorrei provare gratis " + lista[0].nome + " " + quando(lista[0]) + ". " + chiusura(lista);
+      return ciao + " Vorrei provare gratis:\n" +
+        conData.map(function (c) { return "- " + c.nome + ", " + quando(c); })
+          .concat(lista.filter(function (c) { return !c.dataProva; }).map(function (c) {
+            return "- " + c.nome + (passata(c) ? ", nella prima settimana dei corsi" : ", all'Open Day di " + quandoProva(c)); }))
+          .join("\n") + "\n" + chiusura(lista);
+    }
     var aDicembre = lista.filter(passata), allOpenDay = lista.filter(function (c) { return !passata(c); });
     if (!allOpenDay.length) {
       if (lista.length === 1) return ciao + " Vorrei provare gratis " + lista[0].nome + " nella prima settimana dei corsi. " + chiusura(lista);
@@ -586,6 +623,11 @@ var CONFIG = {
     var sotto = passata(c) ? orari(c.quando) : (c.riga || "");
     return riga(c, ora + '<span class="cosa"><b>' + c.nome + '</b>' + (c.novita ? '<i class="nuovo">Novità</i>' : '') +
       (sotto ? '<small>' + sotto + '</small>' : '') + '</span>');
+  }
+  // una prova di dicembre con la data: a sinistra l'ora, sotto il corso il giorno (30 nov)
+  function rigaData(c) {
+    return riga(c, '<span class="ora">' + (c.ora || "—") + '</span><span class="cosa"><b>' + c.nome + '</b><small>' +
+      c.corto.charAt(0).toUpperCase() + c.corto.slice(1) + (c.ora ? ", " + orari(c.ora + "-" + c.fine) : ", l'orario te lo diciamo in chat") + '</small></span>');
   }
   function rigaScheda(c) {
     var t = passata(c) ? "Prova gratis nella prima settimana dei corsi" : (daDefinire(c) ? "Prova gratis all'Open Day: giorno da definire" : "Prova gratis: " + CONFIG.giorni[c.openday.giorno].corto + ", " + orari(fascia(c)));
@@ -625,6 +667,26 @@ var CONFIG = {
           '<a class="btn-wa js-prenota" target="_blank" rel="noopener"></a>' +
           (stessoGiorno.length ? '<p class="anche">Lo stesso giorno puoi provare anche:</p>' + stessoGiorno.map(rigaProgramma).join("") : '') +
         '</div>' +
+      '</div>';
+  } else if (pd) {
+    // canto e ballo (30 nov): continua l'annuncio con le due domande; le prove di dicembre in ordine di data, nessuna spuntata.
+    // Quando sono passate tutte restano le righe dei due corsi, da provare nella prima settimana
+    var restano = dateProva.filter(function (x) { return !passata(x); });
+    var corsiPd = [];
+    dateProva.forEach(function (x) { if (corsiPd.indexOf(x.corso) < 0) corsiPd.push(x.corso); });
+    hero.className = "hero-corso hero-prove";
+    hero.setAttribute("style", stileCorso(perId[pd.colori]));
+    hero.innerHTML = testata +
+      '<div class="col">' +
+        '<h1>' + pd.titolo + '</h1>' +
+        '<p class="risposta">' + pd.sotto + '</p>' +
+        '<div class="pannello">' +
+          '<p class="offerta">Prova gratis a dicembre</p>' +
+          (restano.length ? restano.map(rigaData).join("") : corsiPd.map(rigaProgramma).join("")) +
+          '<a class="btn-wa js-prenota" target="_blank" rel="noopener"></a>' +
+          '<p class="firma">' + pd.guida + ' Ti rispondiamo noi, <b>Pietro e Salvo</b>.</p>' +
+        '</div>' +
+        '<div class="affiancati">' + corsiPd.map(video).join("") + '</div>' +
       '</div>';
   } else if (giornata) {
     // la domenica dei bambini (20 nov): continua l'annuncio con lo stesso titolo; le prove si spuntano qui, nessuna già spuntata
@@ -683,6 +745,7 @@ var CONFIG = {
   /* ─── le schede di tutti i laboratori: prima il corso dell'annuncio, poi gli altri ─── */
   var schede = CONFIG.corsi.slice();
   if (corso) schede = [corso].concat(schede.filter(function (x) { return x.id !== corso.id; }));
+  if (pd) schede = corsiPd.concat(schede.filter(function (x) { return corsiPd.indexOf(x) < 0; }));
   if (giornata) schede = schede.filter(function (x) { return x.openday.giorno === giornata; })
     .concat(schede.filter(function (x) { return x.openday.giorno !== giornata; }));
   // ogni bio una volta sola, nella prima scheda in cui compare (28 nov, critique): nelle altre basta il nome sotto il corso
@@ -791,7 +854,9 @@ var CONFIG = {
 
   /* la barra in basso: vedi mostraBarra() */
   var principali = document.querySelectorAll(".js-prenota");
-  var programma = document.getElementById("programma");
+  // nella schermata canto e ballo (30 nov) il riquadro delle prove fa da programma: senza spunte la barra resta via
+  // mentre si vede, altrimenti copre l'ultima data
+  var programma = pd ? hero.querySelector(".pannello") : document.getElementById("programma");
   if (osserva && principali.length) {
     var io = new IntersectionObserver(function (voci) {
       voci.forEach(function (v) {
@@ -838,6 +903,7 @@ var CONFIG = {
 
   if (window.clarity && corso) clarity("set", "corso", corso.id);
   if (window.clarity && giornata) clarity("set", "giorno", giornata);
+  if (window.clarity && pd) clarity("set", "prove", q.get("prove"));
   if (window.clarity && da) clarity("set", "da", da);
 
   aggiorna();
